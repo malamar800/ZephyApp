@@ -2,15 +2,13 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Mapbox.Unity.Map;
-using Microsoft.Geospatial;
-using Microsoft.Maps.Unity;
+using ZephyApp.Geo;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class UserLocation : MonoBehaviour
 {
-    public MapRenderer map;
     [NonSerialized] public double lon;
     [NonSerialized] public double lat;
     private double alt;
@@ -19,7 +17,6 @@ public class UserLocation : MonoBehaviour
     private float elapsedTime = 0;
     private bool isStarting = true;
     private Vector3 initialpos;
-    private Vector3 finalPos;
     private Vector3 previousPos;
     private LatLon previousLatLon;
     private LatLon currentLatLon;
@@ -105,8 +102,6 @@ public class UserLocation : MonoBehaviour
             }
             initialpos = transform.position;
             currentLatLon = new LatLon(lat, lon);
-            finalPos = new Vector3(map.TransformLatLonAltToWorldPoint(new LatLonAlt(lat, lon, -6.81)).x, map.TransformLatLonAltToWorldPoint(new LatLonAlt(lat, lon, -6.81)).y, -6);
-
         }
     }
     

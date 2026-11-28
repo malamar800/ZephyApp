@@ -2,8 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Mapbox.Unity.Map;
-using Microsoft.Geospatial;
-using Microsoft.Maps.Unity;
+using ZephyApp.Geo;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,8 +18,6 @@ public class MoveMap : MonoBehaviour
     public GameObject panel;
     public Image mapButton;
     public Image satelliteButton;
-    private MapRenderer mapRenderer;
-    private DefaultTextureTileLayer defaultTextureTileLayer;
     private List<float> previousDistances = new List<float>();
     public GameObject pickPointPrefab;
     private GameObject pickPoint;
@@ -41,8 +38,6 @@ public class MoveMap : MonoBehaviour
     
     void Start()
     {
-        mapRenderer = GetComponent<MapRenderer>();
-        defaultTextureTileLayer = GetComponent<DefaultTextureTileLayer>();
         panelTransform = panel.GetComponent<RectTransform>();
         camComponent = mainCam.GetComponent<Camera>();
         abstractMapComponent = abstractMap.GetComponent<AbstractMap>();

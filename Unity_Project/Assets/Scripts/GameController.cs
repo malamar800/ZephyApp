@@ -1,8 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Mapbox.Unity.Map;
-using Microsoft.Geospatial;
-using Microsoft.Maps.Unity;
+using ZephyApp.Geo;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -30,7 +29,6 @@ public class GameController : MonoBehaviour
     public GameObject arrow;
     public GameObject user;
     public TMP_Text distanceText;
-    public MapRenderer map;
     public SatelliteLocation satelliteLocationScript;
     public UserLocation userLocationScript;
     private bool isKButtonClicked;

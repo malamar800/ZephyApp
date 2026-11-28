@@ -2,8 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Mapbox.Unity.Map;
-using Microsoft.Geospatial;
-using Microsoft.Maps.Unity;
+using ZephyApp.Geo;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,7 +10,6 @@ using System.Globalization;
 
 public class SatelliteLocation : MonoBehaviour
 {
-    public MapRenderer map;
     [NonSerialized] public double lon;
     [NonSerialized] public double lat;
     private float elapsedTime = 0;

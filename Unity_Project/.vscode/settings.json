@@ -53,5 +53,5 @@
         "Temp/": true
     },
     "dotnet.preferCSharpExtension": true,
-    "dotnet.defaultSolution": "ZephyApp 3.sln"
+    "dotnet.defaultSolution": "Unity_Project.sln"
 }
