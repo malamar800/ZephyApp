@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/media/zephyapp-logo.png" width="130" alt="Logo de ZephyApp" />
+<img src="media/logo.jpg" width="130" alt="Logo de ZephyApp" />
 
 # ZephyApp
 
