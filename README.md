@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="media/logo.jpg" width="130" alt="Logo de ZephyApp" />
+<img src="Media/logo.jpg" width="130" alt="Logo de ZephyApp" />
 
 # ZephyApp
 
-**La app móvil para encontrar tu CanSat una vez ha aterrizado.**
+**La app móvil para encontrar tu CanSat**
 
-Mapa del mundo en tiempo real. Brújula hacia el minisatélite. Telemetría en directo.
+Mapa del mundo en tiempo real. Brújula hacia el minisatélite. Datos en directo.
 
 [![Unity](https://img.shields.io/badge/motor-Unity-black?style=flat-square&logo=unity&logoColor=white)](https://unity.com/)
 [![ArcGIS Maps SDK](https://img.shields.io/badge/mapas-ArcGIS%20Maps%20SDK-2C7AC3?style=flat-square&logo=arcgis&logoColor=white)](https://developers.arcgis.com/unity/)
@@ -16,45 +16,16 @@ Mapa del mundo en tiempo real. Brújula hacia el minisatélite. Telemetría en d
 
 </div>
 
-![ZephyApp mostrando el mapa con la posición del usuario y del CanSat](docs/media/screenshot-map.png)
-
 ---
 
 ## Contenido
 
-- [Demo](#demo)
 - [Qué hace](#qué-hace)
+- [Demo](#demo)
 - [Cómo funciona](#cómo-funciona)
-- [Por qué lo hicimos así](#por-qué-lo-hicimos-así)
 - [Estado del proyecto](#estado-del-proyecto)
 - [Tecnologías](#tecnologías)
-- [Estructura del proyecto](#estructura-del-proyecto)
-- [Primeros pasos](#primeros-pasos)
-- [Usar ZephyApp](#usar-zephyapp)
-- [Trabajo futuro](#trabajo-futuro)
-- [Problemas conocidos](#problemas-conocidos)
-
----
-
-## Demo
-
-### Del aterrizaje al hallazgo
-
-La app se abre sobre un mapa del mundo en el que aparecen dos puntos: **tu posición** y la **del minisatélite**. Cuando estás cerca, cambias a la pantalla de brújula, que te guía con una flecha hasta el CanSat.
-
-[![Ver la demo](docs/media/screenshot-compass.png)](docs/media/demo.mp4)
-
-<video src="docs/media/demo.mp4" poster="docs/media/screenshot-compass.png" controls muted playsinline>
-  Tu navegador no admite vídeo embebido. <a href="docs/media/demo.mp4">Descarga la demo</a>.
-</video>
-
-*`docs/media/demo.mp4` — mapa, brújula y datos en tiempo real.*
-
-### Las tres pantallas
-
-| Mapa | Brújula | Telemetría |
-| :---: | :---: | :---: |
-| ![Pantalla de mapa](docs/media/screenshot-map.png) | ![Pantalla de brújula](docs/media/screenshot-compass.png) | ![Pantalla de telemetría](docs/media/screenshot-telemetry.png) |
+- [Instalación](#instalación)
 
 ---
 
@@ -67,7 +38,7 @@ Un CanSat cae lejos, a menudo en un terreno que no se ve desde el punto de lanza
 La app tiene tres pantallas:
 
 - **Mapa** — un mapa del mundo que muestra tu posición y la del satélite a la vez, para que veas de un vistazo a qué distancia estás y en qué dirección.
-- **Brújula** — una función parecida a la de **Encontrar (FindMy) de Apple**. Una **flecha blanca** apunta hacia el satélite usando la brújula del móvil, y debajo se muestra la **distancia** que queda por recorrer.
+- **Brújula** — una función parecida a la de **Encontrar (FindMe) de Apple**. Una **flecha blanca** apunta hacia el satélite usando la brújula del móvil, y debajo se muestra la **distancia** que queda por recorrer.
 - **Telemetría** — datos del satélite en tiempo real:
 
 | Magnitud | Sensor / medida |
@@ -85,16 +56,38 @@ El diseño incluía una función para **activar un zumbador en el satélite** y 
 
 ---
 
+## Demo
+
+### Del aterrizaje al hallazgo
+
+La app se abre sobre un mapa del mundo en el que aparecen dos puntos: **tu posición** y la **del minisatélite**. Cuando estás cerca, cambias a la pantalla de brújula, que te guía con una flecha hasta el CanSat.
+
+[![Ver la demo](Media/Presentation.mp4)](Media/Presentation.mp4)
+
+<video src="Media/Presentation.mp4" poster="Media/Presentation.mp4" controls muted playsinline>
+  Tu navegador no admite vídeo embebido. <a href="docs/media/demo.mp4">Descarga la demo</a>.
+</video>
+
+*`docs/media/demo.mp4` — mapa, brújula y datos en tiempo real.*
+
+### Las tres pantallas
+
+| Mapa | Brújula | Datos |
+| :---: | :---: | :---: |
+| ![Pantalla de mapa](Media/main.jpg) | ![Pantalla de brújula](Media/compass.jpg) | ![Pantalla de telemetría](Media/data.jpg) |
+
+---
+
 ## Cómo funciona
 
 ZephyApp no habla directamente con el satélite. Los datos pasan por la estación en tierra y por un servidor intermedio:
 
 ```text
- ┌──────────┐   radio    ┌──────────────────────┐  WebSocket  ┌──────────────────┐  WebSocket  ┌─────────────┐
- │  CanSat  │ ─────────► │ Interfaz gráfica en  │ ──────────► │ Servidor         │ ──────────► │  ZephyApp   │
+ ┌──────────┐   Radio    ┌──────────────────────┐  Servidor   ┌───────────────────┐  Servidor   ┌─────────────┐
+ │  CanSat  │ ─────────► │ Interfaz gráfica en  │ ──────────► │ Servidor          │ ──────────► │  ZephyApp   │
  │          │  (antena)  │ tierra (otro repo)   │             │ WebSocket (Glitch)│             │  (móvil)    │
- └──────────┘            └──────────────────────┘             └──────────────────┘             └─────────────┘
-   GPS + sensores            recibe y reenvía                     retransmite                  mapa · brújula · datos
+ └──────────┘            └──────────────────────┘             └───────────────────┘             └─────────────┘
+GPS + sensores              recibe y reenvía                       retransmite               mapa · brújula · datos
 ```
 
 1. **El CanSat** mide con sus sensores y transmite su posición y su telemetría por radio.
@@ -108,22 +101,16 @@ ZephyApp no habla directamente con el satélite. Los datos pasan por la estació
 
 ---
 
-## Por qué lo hicimos así
-
-- **Una app, no un receptor de radio en la mano.** Casi todo el mundo lleva un móvil con GPS y brújula. Aprovecharlo evita construir hardware extra para la recuperación.
-- **Una interfaz que no hace falta aprender.** Una flecha y un número de metros se entienden al instante, también con prisa, con sol o con cansancio. Por eso la brújula se inspiró en FindMy.
-- **Tierra y móvil desacoplados.** La interfaz gráfica en tierra se encarga de la radio; el móvil solo necesita internet para hablar con el servidor. Así varias personas del equipo pueden buscar el satélite a la vez, cada una con su móvil.
-
----
-
 ## Estado del proyecto
 
+> ⚠️ **No hay datos para recibir.** La app está pensada para la competición CanSat, así que ya no hay datos para recibir y testear.
+> 
 > ⚠️ **El servidor WebSocket ya no está activo.** Estaba alojado en Glitch y el servicio está inactivo, por lo que los servidores están caídos.
 
 Qué significa esto en la práctica:
 
-- La app **compila y se puede abrir**, pero **no recibirá datos reales** del satélite al no haber servidor al que conectarse.
-- Para probarla hay que **levantar un servidor WebSocket propio** que emita mensajes con el formato que espera la app (ver [Primeros pasos](#primeros-pasos)) o simular los datos.
+- La app **compila y se puede abrir**, pero **no recibirá datos reales** del satélite al no haber servidor al que conectarse ni datos a recibir.
+- Para probarla hay que simular los datos desde el propio Unity.
 - El proyecto se conserva como **registro de lo que se construyó para la competición**.
 
 ---
@@ -132,123 +119,38 @@ Qué significa esto en la práctica:
 
 | Capa | Tecnología | Para qué |
 | :--- | :--- | :--- |
-| Aplicación | Unity | Motor de la app móvil y de sus tres pantallas. |
-| Mapa | ArcGIS Maps SDK for Unity | Mapa del mundo con la posición del usuario y del satélite. |
+| Aplicación | Unity | Motor de la app móvil. |
+| Mapa | Mapbox | Mapa del mundo con la posición del usuario y del satélite. |
 | Sensores del móvil | GPS y brújula (Input de Unity) | Posición del usuario y orientación de la flecha. |
-| Comunicación | WebSocket | Recepción en tiempo real de la posición y la telemetría. |
+| Comunicación | WebSocket | Recepción en tiempo real de la posición y los datos. |
 | Servidor | Node.js en Glitch *(inactivo)* | Retransmisión de datos de la estación en tierra al móvil. |
-| Estación en tierra | Proyecto aparte | Recibe los datos por radio y los envía al servidor. |
 | Plataforma | Android (APK) | Instalación en los móviles del equipo. |
 
 ---
 
-## Estructura del proyecto
-
-```text
-ZephyApp/
-├── Assets/              # Escenas, scripts, interfaz y recursos de la app
-├── Packages/            # Dependencias de Unity (incluye ArcGIS Maps SDK)
-├── ProjectSettings/     # Configuración del proyecto Unity
-├── Build/               # APK compilado de la app
-├── docs/media/          # Capturas y vídeos de la demo
-└── README.md
-```
-
-> Ajusta los nombres de carpetas a los de tu repositorio si difieren.
-
-Los archivos generados por Unity (`Library/`, `Temp/`, `Obj/`, `Logs/`) **no se suben al repositorio**: se regeneran al abrir el proyecto. El paquete de ArcGIS Maps SDK pesa mucho, y la carpeta `Library` es la que provoca los avisos de archivos de más de 100 MB en GitHub.
-
----
-
-## Primeros pasos
+## Instalación
 
 ### Requisitos
 
-- **Unity** (la versión con la que se creó el proyecto; Unity Hub te avisará si falta: `<versión>`).
-- **ArcGIS Maps SDK for Unity** y una **clave de API de ArcGIS** (gratuita con una cuenta de desarrollador).
-- Un móvil **Android** con GPS y brújula, con la depuración USB activada.
-- Un servidor WebSocket que emita los datos (el original ya no existe).
+- **Unity** (`<2022.3.12f1>`).
 
 ### 1. Clonar el repositorio
 
 ```bash
-git clone https://github.com/<tu-usuario>/<tu-repositorio>.git
-cd <tu-repositorio>
+git clone https://github.com/malamar800/ZephyApp.git
+cd <ZephyApp>
 ```
 
 ### 2. Abrir el proyecto
 
-1. Abre **Unity Hub** → *Add project from disk* → selecciona la carpeta del repositorio.
-2. Abre el proyecto con la versión de Unity indicada. La primera vez tardará: Unity regenera `Library/` e importa los paquetes, incluido ArcGIS Maps SDK.
-3. Introduce tu **clave de API de ArcGIS** en el componente de mapa de la escena.
+1. Abre **Unity Hub** → *Add project from disk* → selecciona la carpeta `Unity_Project`.
+2. Abre el proyecto con la versión de Unity indicada.
 
-### 3. Configurar el servidor
-
-La app necesita la **dirección del servidor WebSocket**. Indícala en el script de conexión (`<ruta/al/script>`):
-
-```csharp
-// Ejemplo: sustituye la URL por la de tu servidor
-private const string ServerUrl = "wss://<tu-servidor>/";
-```
-
-El servidor debe enviar los datos del satélite en el formato que lee la app, por ejemplo:
-
-```json
-{
-  "lat": 36.5271,
-  "lon": -6.2886,
-  "temperatura": 21.4,
-  "humedad": 48.2,
-  "co2": 415,
-  "cov": 32,
-  "presion": 1012.6,
-  "uv": 3.1
-}
-```
-
-> Este JSON es **un ejemplo**: sustitúyelo por el formato real de tus mensajes.
-
-### 4. Compilar e instalar en Android
+### 3. Compilar e instalar en Android
 
 1. *File → Build Settings → Android → Switch Platform*.
-2. Conecta el móvil por USB y pulsa **Build And Run**.
-3. O instala directamente el APK de la carpeta `Build/`.
-
----
-
-## Usar ZephyApp
-
-1. Abre la app y **concede permisos de ubicación**.
-2. En la pantalla de **mapa** verás tu posición y, en cuanto lleguen datos, la del satélite.
-3. Camina hacia el satélite. Cuando estés cerca, cambia a la pantalla de **brújula** y sigue la flecha blanca; la distancia baja a medida que te acercas.
-4. En la pantalla de **telemetría** consulta temperatura, humedad, CO₂, COV, presión y UV en tiempo real.
-
----
-
-## Trabajo futuro
-
-- **Zumbador en el satélite.** Rediseñar el CanSat para dejar espacio al zumbador y activar el sonido desde la app, para la última decena de metros.
-- **Funcionamiento sin internet.** Recibir los datos directamente de la estación en tierra por radio o red local, sin depender de un servidor en la nube.
-- **Servidor autoalojado.** Sustituir Glitch por un servicio estable o por un servidor local en la estación en tierra.
-- **Mapas sin conexión.** Guardar los mapas de la zona de lanzamiento en el móvil.
-- **Histórico de telemetría.** Guardar y representar los datos en gráficas, además del valor en tiempo real.
-- **Aviso de pérdida de señal.** Mostrar claramente cuándo fue la última posición recibida.
-
----
-
-## Problemas conocidos
-
-**La app abre, pero no aparecen datos ni el marcador del satélite.**
-El servidor original de Glitch está inactivo. Levanta un servidor WebSocket propio y apunta la app a su URL.
-
-**El mapa sale en blanco.**
-Comprueba que has introducido una clave de API de ArcGIS válida y que el móvil tiene internet.
-
-**La flecha apunta en una dirección incorrecta.**
-Calibra la brújula del móvil moviéndolo en forma de ocho y aléjate de objetos metálicos e imanes.
-
-**GitHub rechaza archivos de más de 100 MB.**
-Añade un `.gitignore` de Unity que excluya `Library/`, `Temp/`, `Obj/` y `Logs/`. Si ya se subió algo grande en un commit, hay que quitarlo del historial o usar [Git LFS](https://git-lfs.com/).
+2. Pulsa **Build And Run**, te devolverá un archivo `.apk`.
+3. También puedes instalar directamente el APK de `releases`.
 
 ---
 
