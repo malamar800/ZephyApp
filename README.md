@@ -62,13 +62,11 @@ The design included a feature to **activate a buzzer on the satellite** so it co
 
 The app opens on a world map showing two points: **your position** and **the minisatellite's**. When you are close, you switch to the compass screen, which guides you with an arrow to the CanSat.
 
-[![Watch the demo](Media/Presentation.mp4)](Media/Presentation.mp4)
 
-<video src="Media/Presentation.mp4" poster="Media/Presentation.mp4" controls muted playsinline>
-  Your browser does not support embedded video. <a href="docs/media/demo.mp4">Download the demo</a>.
-</video>
 
-*`docs/media/demo.mp4` — map, compass and real-time data.*
+https://github.com/user-attachments/assets/2e58f956-0fee-4179-9d38-dad731841dfd
+
+
 
 ### The three screens
 
