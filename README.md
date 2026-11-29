@@ -9,7 +9,7 @@
 Real-time world map. Compass pointing to the minisatellite. Live data.
 
 [![Unity](https://img.shields.io/badge/engine-Unity-black?style=flat-square&logo=unity&logoColor=white)](https://unity.com/)
-[![ArcGIS Maps SDK](https://img.shields.io/badge/maps-ArcGIS%20Maps%20SDK-2C7AC3?style=flat-square&logo=arcgis&logoColor=white)](https://developers.arcgis.com/unity/)
+[![Mapbox](https://img.shields.io/badge/maps-Mapbox-4264FB?style=flat-square&logo=mapbox&logoColor=white)](https://www.mapbox.com/unity)
 [![WebSocket](https://img.shields.io/badge/communication-WebSocket-010101?style=flat-square)](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
 [![CanSat](https://img.shields.io/badge/competition-CanSat-orange?style=flat-square)](https://www.esa.int/Education/CanSat)
 [![Android](https://img.shields.io/badge/platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white)](https://www.android.com/)
